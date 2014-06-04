@@ -24,7 +24,8 @@ JSON is present in both requests and responses. In requests it is used in the va
 
 ## Response Format
 
-"Simple" response. A response that contains no data, just a boolean status and a message:
+### "Simple" response. 
+A response that contains no data, just a boolean status and a message. On success it might look like this:
 
     HTTP/1.1 200 OK
     
@@ -32,6 +33,8 @@ JSON is present in both requests and responses. In requests it is used in the va
        "success":true,
        "message":"all is good"
     }
+
+On failure it might look like this:
 
     HTTP/1.1 500 Server error
     
