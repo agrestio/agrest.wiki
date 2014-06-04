@@ -1,4 +1,4 @@
-LinkRest is a model-driven server-side Java framework that allows you to write a REST interface to your database with minimal code. Clients, such as JavaScript apps, native mobile apps, etc. would access it using an API that allows to fine-tune the contents and the format of JSON objects they are getting from the server. This API is called [[LinkRest Protocol]].
+LinkRest is (1) a simple model-driven client-server communication [[protocol|LinkRest Protocol]] on top of REST and (2) a server-side Java framework that provides tools to build the server for this protocol. It allows you to write a REST interface to your database with minimal code. Clients, such as JavaScript apps, native mobile apps, etc. would access it using an API that allows to fine-tune the contents and the format of JSON objects they are getting from the server.
 
 LinkRest is closely integrated with JAX-RS 2.0 REST containers.
 
