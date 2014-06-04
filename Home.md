@@ -1,4 +1,4 @@
-Welcome to LinkRest, a flexible model-driven REST data service framework. Follow one of the links below to learn more or try it out:
+Welcome to LinkRest, a flexible model-driven REST data services protocol and framework. Follow one of the links below to learn more or try it out:
 
 * [[About LinkRest]]
 * [[LinkRest Protocol]]
