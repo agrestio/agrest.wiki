@@ -4,21 +4,19 @@ Server on the other hand can be written in a generic fashion with no need for cu
 
 ## Protocol Scope
 
-LinkRest Protocol specifies the following things:
+LinkRest Protocol specifies (or recommends) the following things:
 
 * set of URL query parameters that are driving request logic.
 * format of the body of requests (POST/PUT) 
 * format of the body of responses.
 * response codes
+* a vocabulary of supported HTTP methods - GET/PUT/POST/DELETE
 
-## NOT in Protocol Scope
+LinkRest Framework is flexible enough though to remap most of those things to alternative or differently named HTTP attributes.
 
-LinkRest Protocol DOES NOT specify:
-
-* a structure of the base resource URL. Such URL is something client and server need to agree upon between themselves. It can be anything a user wants it to be. E.g. in a URL like the one below LinkRest might only add its own query parameters after the question mark:
+What is NOT specified in the protocol is a structure of the base resource URL. Such URL is something client and server need to agree upon between themselves. It can be anything a user wants it to be. E.g. in a URL like the one below LinkRest might only add its own query parameters after the question mark:
 
     https://example.org/myservice/someentity/1234?p1=v1&p2=v2
-* a vocabulary of supported methods. In the examples here GET/PUT/POST/DELETE are used in their "natural" meaning, mapping respectively to SELECT/CREATE/UPDATE/DELETE data operations. This is not mandated by LinkRest, but is still highly recommended when designing your resources.
 
 ## JSON
 
