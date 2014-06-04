@@ -72,14 +72,14 @@ Contents of each data object are defined by the request entity structure and req
 
 ## GET Requests
 
-|Parameter|Description|
-|---------|-----------|
-|start / limit| |
-|filter| |
-|sort / dir | |
-|group / groupDir| |
-|query| |
-|include / exclude| |
-|cayenneExp| |
+|Parameter|Description|Example|
+|---------|-----------|-------|
+|start / limit| | |
+|filter| | |
+|sort / dir | | |
+|group / groupDir| | |
+|query| | |
+|include / exclude| | |
+|cayenneExp|Defines a conditional expression in a [[format understood by Cayenne|https://cayenne.apache.org/docs/3.1/cayenne-guide/expressions.html]]. Expression is rooted in the request entity (or in the target entity of an include, if it is scoped to that include). Expression will be applied to filter the response objects. Parameter value is a JSON object with "exp" and optional "param" keys.|
 
 ## PUT Requests
