@@ -76,11 +76,11 @@ GET requests select data. LinkRest defines the following parameters that can be 
 
 ### start / limit
 
-"start" is a number that defines an offset in the "data" list. All the objects below this offset are excluded from response. Default "start" is 0. 
+"start" is a number that defines an offset in the "data" list. All the objects below this offset are discarded from response. Default "start" is 0. 
 
-"limit" is a number that defines the maximum number of total objects in the "data" list. Default is infinity (no limit).
+"limit" is a number that defines the maximum number of total objects in the "data" list. Default is infinity (no limit). 
 
-These two parameters are used to specify pagination. 
+"limit" is applied after "start". So for a list with a total of 10 objects, if start = 2 and limit = 5, the client will see objects in the range of indexes 2..6. These two parameters are used together to implement pagination on the client.
 
 ### filter
 ### sort / dir
