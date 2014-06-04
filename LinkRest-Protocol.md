@@ -89,7 +89,7 @@ GET requests select data. LinkRest defines the following parameters that can be 
 ### include / exclude
 ### cayenneExp
 
-A conditional expression in a [[format understood by Cayenne|https://cayenne.apache.org/docs/3.1/cayenne-guide/expressions.html]] that is used to filter the response objects. Expression's "root" is usually the request entity (or it can be a target entity of an include, if the epxression is scoped to that include). Parameter value is a JSON object with a required "exp" and an optional "param" keys.
+A conditional expression that is used to filter the response objects. Expression's "root" is usually the request entity (or it can be a target entity of an include, if the expression is scoped to that include). Parameter value is a JSON object with a required "exp" and an optional "param" keys. "exp" is in a [[format understood by Cayenne|https://cayenne.apache.org/docs/3.1/cayenne-guide/expressions.html]] 
 
 Example:
 
