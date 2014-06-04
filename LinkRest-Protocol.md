@@ -24,7 +24,21 @@ JSON is present in both requests and responses. In requests it is used in the va
 
 ## Response Format
 
-LinkRest response 
+"Simple" response. A response that contains no data, just a boolean status and a message:
+
+    HTTP/1.1 200 OK
+    
+    {
+       "success":true,
+       "message":"all is good"
+    }
+
+    HTTP/1.1 500 Server error
+    
+    {
+       "success":false,
+       "message":"Database connection failure"
+    }
 
 ## GET Requests
 
