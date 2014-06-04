@@ -27,11 +27,11 @@ JSON is present in both requests and responses. In requests it is used in the va
 ### Dates and times in JSON
 JSON doesn't have a datatype for either date or time. Both are represented as strings. Both server and client must ensure that date/time strings are in [[ISO 8601 format|http://en.wikipedia.org/wiki/ISO_8601]]. E.g.:
 
-    2013-04-19T11:08:53Z
-    2013-04-10T11:08
-    2013-04-19
+    2014-04-19T11:08:53Z
+    2014-04-10T11:08
+    2014-04-19
 
-Client developers should not assume that the server is in the same time zone as the browser. All timezone-aware expressions should contain time zone offset or "Z" suffix (for "Zulu" time).
+Developers should not assume that the server is in the same time zone as the browser. All timezone-aware expressions should contain time zone offset or "Z" suffix (for "Zulu" time).
 
 ## Response Format
 
