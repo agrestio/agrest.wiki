@@ -1,4 +1,6 @@
-LinkRest Protocol is a simple client-server communication protocol based on HTTP and JSON. Its goal is simplifying and unifying access to server data via REST. Protocol operates on an implicit object model shared between a client and a server. With the knowledge of this model, the client may request a certain entity in a certain way that best suites its UI needs. E.g. it may request only certain attributes, and certain related entities, thus simplifying the client code and minimizing the number of trips to the server.
+LinkRest Protocol is a simple client-server communication protocol based on HTTP and JSON. Its goal is simplifying and unifying access to server data via REST. Protocol operates on an implicit object model shared between a client and a server. With the knowledge of this model, the client may request a certain entity in a certain way that best suites its UI needs. E.g. it may request a given "page" of objects, sorted in a specific order, matching a criteria, with objects including only certain attributes and certain related entities. This simplifies the client code, minimizes the number of trips to the server, and optimizes the size of the data.
+
+Server on the other hand can be written in a generic fashion with no need for custom code to handle data presentation specifics. In fact this is what LinkRest *framework* is all about - it implements exactly such a server.
 
 ## Protocol Scope
 
