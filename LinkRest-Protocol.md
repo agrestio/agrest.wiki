@@ -97,8 +97,8 @@ LinkRest defines the following parameters that can be passed in the query string
 
 "limit" is applied after "start". So for a list with a total of 10 objects, if start = 2 and limit = 5, the client will see objects in the range of indexes 2..6. These two parameters are used together to implement pagination on the client.
 
-### filter
 ### sort / dir
+
 ### group / groupDir
 ### query
 ### include / exclude
@@ -116,6 +116,10 @@ Example:
             "d":"2014-04-19T11:08:53"
          }
     }
+
+### filter
+
+This is somewhat specific to ExtJS. A more general way of filtering is to use "cayenneExp" described above. 
 
 ## PUT Request
 
