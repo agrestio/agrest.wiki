@@ -6,9 +6,10 @@ Server on the other hand can be written in a generic fashion with no need for cu
 
 LinkRest Protocol specifies the following things:
 
-* a set of URL query parameters that are driving request logic.
-* a format of the body of requests (POST/PUT) 
-* a format of the body of responses.
+* set of URL query parameters that are driving request logic.
+* format of the body of requests (POST/PUT) 
+* format of the body of responses.
+* response codes
 
 ## NOT in Protocol Scope
 
@@ -17,10 +18,15 @@ LinkRest Protocol DOES NOT specify:
 * a structure of the base resource URL. Such URL is something client and server need to agree upon between themselves. It can be anything a user wants it to be. E.g. in a URL like the one below LinkRest might only add its own query parameters after the question mark:
 
     https://example.org/myservice/someentity/1234?p1=v1&p2=v2
-* a vocabulary of supported methods. In the examples here GET/PUT/POST/DELETE are used in their "natural" meaning, mapping respectively to SELECT/CREATE/UPDATE/DELETE data operations. However this is not mandated by LinkRest. Though of course it makes sense to adhere to the REST best practices when designing your resources.
+* a vocabulary of supported methods. In the examples here GET/PUT/POST/DELETE are used in their "natural" meaning, mapping respectively to SELECT/CREATE/UPDATE/DELETE data operations. This is not mandated by LinkRest, but is still highly recommended when designing your resources.
 
 ## JSON
-JSON is present in both requests and responses. In requests it is used in the values of some query parameters. In responses it is used in the body to represent backend data and the request status details. In theory JSON representation is interchangeable with an XML one, though current implementation of LinkRest is fully based on JSON.
+
+JSON is present in both requests and responses. In requests it is used in the values of some query parameters. In responses it is used in bodies to represent backend data and the request status details. In theory JSON representation is interchangeable with XML, at least for the responses. Though current implementation of LinkRest framework is fully based on JSON.
+
+## Response Format
+
+LinkRest response 
 
 ## GET Requests
 
