@@ -24,6 +24,15 @@ What is NOT specified in the protocol is a structure of the base resource URL. S
 
 JSON is present in both requests and responses. In requests it is used in the values of some query parameters. In responses it is used in bodies to represent backend data and the request status details. In theory JSON representation is interchangeable with XML, at least for the responses. Though current implementation of LinkRest framework is fully based on JSON.
 
+### Dates and times in JSON
+JSON doesn't have a datatype for either date or time. Both are represented as strings. Both server and client must ensure that date/time strings are in [[ISO 8601 format|http://en.wikipedia.org/wiki/ISO_8601]]. E.g.:
+
+    2013-04-19T11:08:53Z
+    2013-04-10T11:08
+    2013-04-19
+
+Client developers should not assume that the server is in the same time zone as the browser. All timezone-aware expressions should contain time zone offset or "Z" suffix (for "Zulu" time).
+
 ## Response Format
 
 ### Simple Response
