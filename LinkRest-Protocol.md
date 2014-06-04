@@ -6,7 +6,7 @@ Server on the other hand can be written in a generic fashion with no need for cu
 
 ## Protocol Scope
 
-LinkRest protocol specifies a default mapping of a number of LinkRest concepts to the HTTP protocol:
+LinkRest protocol specifies a default mapping of LinkRest concepts to the HTTP protocol:
 
 * Set of URL query parameters and format of these parameter values.
 * Format of the body of requests (POST/PUT).
@@ -62,5 +62,15 @@ Similar to simple response, except it adds "data" and "total" keys in the root o
 Contents of each data object are defined by the request entity structure and request parameters. Note that "total" is not necessarily equals to the number of objects in the "data" array. Instead it is the number of objects that matched the request, ignoring "start" and "limit" parameters discussed in the next chapter. This is very useful for paginated requests.
 
 ## GET Requests
+
+|Parameter|Description|
+|---------|-----------|
+|start / limit| |
+|filter| |
+|sort / dir | |
+|group / groupDir| |
+|query| |
+|include / exclude| |
+|cayenneExp| |
 
 ## PUT Requests
