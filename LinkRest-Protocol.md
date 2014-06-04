@@ -14,7 +14,7 @@ LinkRest Protocol specifies the following things:
 
 LinkRest Protocol DOES NOT specify:
 
-* a structure of the resource URL itself. The base URL is something client and server need to agree upon between themselves. It can be anything a user wants it to be. E.g. in a URL like the one below LinkRest might only add its own query parameters after the question mark:
+* a structure of the base resource URL. Such URL is something client and server need to agree upon between themselves. It can be anything a user wants it to be. E.g. in a URL like the one below LinkRest might only add its own query parameters after the question mark:
 
     https://example.org/myservice/someentity/1234?p1=v1&p2=v2
 * a vocabulary of supported methods. In the examples here GET/PUT/POST/DELETE are used in their "natural" meaning, mapping respectively to SELECT/CREATE/UPDATE/DELETE data operations. However this is not mandated by LinkRest. Though of course it makes sense to adhere to the REST best practices when designing your resources.
