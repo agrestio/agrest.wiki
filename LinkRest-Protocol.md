@@ -70,9 +70,24 @@ Similar to simple response, except it adds "data" and "total" keys in the root o
 
 Contents of each data object are defined by the request entity structure and request parameters. Note that "total" is not necessarily equals to the number of objects in the "data" array. Instead it is the number of objects that matched the request, ignoring "start" and "limit" parameters discussed in the next chapter. This is very useful for paginated requests.
 
-## GET Requests
+## GET Request
 
-GET requests select data. LinkRest defines the following parameters that can be passed in the query string during GET:
+GET requests select data. A sample GET to a LinkRest resource may look like this:
+
+    https://example.org/myservice/someentity?start=5&limit=2&include=id&cayenneExp=%7B%22exp%22%3A%22numeric%20%3D%2012345%22%7D
+    
+    HTTP/1.1 200 OK
+    
+    {
+       "success":true,
+       "data":[
+            { "id":11 },
+            { "id":234 }
+        ]
+       "total":200
+    }
+
+LinkRest defines the following parameters that can be passed in the query string during GET:
 
 ### start / limit
 
@@ -89,7 +104,7 @@ GET requests select data. LinkRest defines the following parameters that can be 
 ### include / exclude
 ### cayenneExp
 
-A conditional expression that is used to filter the response objects. Expression's "root" is usually the request entity (or it can be a target entity of an include, if the expression is scoped to that include). Parameter value is a JSON object with a required "exp" and an optional "param" keys. "exp" is in a [[format understood by Cayenne|https://cayenne.apache.org/docs/3.1/cayenne-guide/expressions.html]] 
+A conditional expression that is used to filter the response objects. Expression's "root" is usually the request entity (or it can be a target entity of an include, if the expression is scoped to that include). Parameter value is a JSON object with a required "exp" and an optional "param" keys. "exp" is in a [[format understood by Cayenne|https://cayenne.apache.org/docs/3.1/cayenne-guide/expressions.html]].
 
 Example:
 
@@ -102,4 +117,8 @@ Example:
          }
     }
 
-## PUT Requests
+## PUT Request
+
+## POST Request
+
+## DELETE Request
