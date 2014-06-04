@@ -57,7 +57,7 @@ Similar to simple response, except it adds "data" and "total" keys in the root o
        "total":2
     }
 
-Contents of each data object are defined by the request entity structure and request parameters.
+Contents of each data object are defined by the request entity structure and request parameters. Note that "total" is not necessarily equals to the number of objects in the "data" array. Instead it is the number of objects that matched the request, ignoring "start" and "limit" parameters discussed in the next chapter. This is very useful for paginated requests.
 
 ## GET Requests
 
