@@ -6,4 +6,4 @@ LinkRest was originally written for a Sencha/ExtJS client, but it is not specifi
 
 LinkRest is written on top of [[Apache Cayenne ORM|http://cayenne.apache.org]] and supports any relational data store, such as MySQL or Oracle. Alternative data stores can be provided with relative ease for NoSQL databases, flat files, etc. E.g. we've written POJO and LDAP backends for LinkRest.
 
-LinkRest is open source and is distributed under the terms of BSD license.
+LinkRest is open source and is distributed under the terms of [[BSD license|http://en.wikipedia.org/wiki/BSD_licenses]]
