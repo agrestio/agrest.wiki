@@ -2,5 +2,7 @@ Welcome to LinkRest, a flexible model-driven REST data service framework. Follow
 
 * [[About LinkRest]]
 * [[LinkRest Protocol]]
-* [[HowTo Create LinkRest App]]
-* [[HowTo Write GET Resource]]
+* Developer HowTo's
+   * [[HowTo Create LinkRest App]]
+   * [[HowTo Write GET Resource]]
+   * [[HowTo Limit What Client Can Request]]
