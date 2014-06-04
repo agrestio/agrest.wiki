@@ -72,10 +72,16 @@ Contents of each data object are defined by the request entity structure and req
 
 ## GET Requests
 
-GET requests select data. They take the following query parameters:
-
+GET requests select data. LinkRest defines the following parameters that can be passed in the query string during GET:
 
 ### start / limit
+
+"start" is a number that defines an offset in the "data" list. All the objects below this offset are excluded from response. Default "start" is 0. 
+
+"limit" is a number that defines the maximum number of total objects in the "data" list. Default is infinity (no limit).
+
+These two parameters are used to specify pagination. 
+
 ### filter
 ### sort / dir
 ### group / groupDir
@@ -83,13 +89,17 @@ GET requests select data. They take the following query parameters:
 ### include / exclude
 ### cayenneExp
 
-Defines a conditional expression in a [[format understood by Cayenne|https://cayenne.apache.org/docs/3.1/cayenne-guide/expressions.html]]. Expression is rooted in the request entity (or in the target entity of an include, if it is scoped to that include). Expression will be applied to filter the response objects. Parameter value is a JSON object with "exp" and optional "param" keys.
+A conditional expression in a [[format understood by Cayenne|https://cayenne.apache.org/docs/3.1/cayenne-guide/expressions.html]] that is used to filter the response objects. Expression's "root" is usually the request entity (or it can be a target entity of an include, if the epxression is scoped to that include). Parameter value is a JSON object with a required "exp" and an optional "param" keys.
 
 Example:
 
     {
         "exp":"numeric = $n and string = $s and date > $d",
-        "params":{"n":12345,"s":"John Smith","d":"2014-04-19T11:08:53"}
+        "params": {
+            "n":12345,
+            "s":"John Smith",
+            "d":"2014-04-19T11:08:53"
+         }
     }
 
 ## PUT Requests
