@@ -24,7 +24,7 @@ JSON is present in both requests and responses. In requests it is used in the va
 
 ## Response Format
 
-### "Simple" response. 
+### Simple Response
 A response that contains no data, just a boolean status and a message. On success it might look like this:
 
     HTTP/1.1 200 OK
@@ -42,6 +42,22 @@ On failure it might look like this:
        "success":false,
        "message":"Database connection failure"
     }
+
+### Data Response
+Similar to simple response, except it adds "data" and "total" keys in the root object. And usually omits the message:
+
+    HTTP/1.1 200 OK
+    
+    {
+       "success":true,
+       "data":[
+            { ... some object ... },
+            { ... some object ... }
+        ]
+       "total":2
+    }
+
+Contents of each data object are defined by the request entity structure and request parameters.
 
 ## GET Requests
 
