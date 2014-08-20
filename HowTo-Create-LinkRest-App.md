@@ -30,7 +30,7 @@ Add LinkRest dependency:
         <version>1.3</version>
     </dependency>
 
-On application startup assemble LinkRest stack and bootstrap LinkRest JAX RS "feature". A good place to do that is inside your JAX RS Application class. E.g. if your are using Jersey 2 JAX container:
+On application startup assemble LinkRest stack and bootstrap LinkRest JAX RS "feature". A good place to do that is inside your JAX RS Application class. E.g. if your are using Jersey 2 JAX RS container:
 
     import org.glassfish.jersey.server.ResourceConfig;
 
