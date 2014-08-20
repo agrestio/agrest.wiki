@@ -27,7 +27,7 @@ Add LinkRest dependency:
     <dependency>
         <groupId>com.nhl.link.rest</groupId>
         <artifactId>link-rest</artifactId>
-        <version>1.1</version>
+        <version>1.3</version>
     </dependency>
 
 On application startup assemble LinkRest stack and bootstrap LinkRest JAX RS "feature". A good place to do that is inside your JAX RS Application class. E.g. if your are using Jersey 2 JAX container:
