@@ -6,15 +6,10 @@ In a resource class you need to get a hold of ILinkRestService to perform any op
         @Context
         private Configuration config;
         
-        private ILinkRestService getLinkRest() {
-            // find ILinkRestService in Configuration properties
-            return LinkRestRuntime.service(ILinkRestService.class, config);
-        }
-        
         @GET
         public DataResponse<Address> getAddresses(@Context UriInfo uriInfo) {
             // execute a generic select. All details are passed by the client in UriInfo
-            return getLinkRest().forSelect(Address.class).with(uriInfo).select();
+            return LinkRestRuntime.service(config).forSelect(Address.class).with(uriInfo).select();
         }
         
     }
