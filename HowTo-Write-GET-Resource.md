@@ -9,7 +9,7 @@ In a resource class you need to get a hold of ILinkRestService to perform any op
         @GET
         public DataResponse<Address> getAddresses(@Context UriInfo uriInfo) {
             // execute a generic select. 
-            // All details are passed by the client in UriInfo
+            // UriInfo encapsulates request parameters from the client 
             return LinkRest.select(Address.class, config).uri(uriInfo).select();
         }   
     }
