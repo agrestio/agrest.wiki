@@ -41,12 +41,8 @@ On application startup assemble LinkRest stack and bootstrap LinkRest JAX RS "fe
             ServerRuntime cayenneRuntime  = new ServerRuntime("my-cayenne.xml");
     
             // bootstrap LinkRest with the minimal set of options
-            LinkRestRuntime lrRuntime = new LinkRestBuilder()
-                 .cayenneRuntime(cayenneRuntime)
-                 .build();
-            
-            // register LinkRest as a JAX RS "feature"
-            register(lrRuntime.getFeature());
+            // check out LinkRestBuilder API for more configuration options
+            register(LinkRestBuilder.build(cayenneRuntime));
         }
     }
     
