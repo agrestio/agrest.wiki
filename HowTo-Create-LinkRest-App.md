@@ -34,14 +34,16 @@ On application startup assemble LinkRest stack and bootstrap LinkRest JAX RS "fe
 
     import org.glassfish.jersey.server.ResourceConfig;
 
+    @ApplicationPath("/")
     public class MyApp extends ResourceConfig {
     
         public MyApp() {
-            // bootstrap Cayenne
+
+            // Start Cayenne
             ServerRuntime cayenneRuntime  = new ServerRuntime("my-cayenne.xml");
     
-            // bootstrap LinkRest with the minimal set of options
-            // check out LinkRestBuilder API for more configuration options
+            // Start LinkRest with default settings.
+            // (check out LinkRestBuilder API for more configuration options)
             register(LinkRestBuilder.build(cayenneRuntime));
         }
     }
