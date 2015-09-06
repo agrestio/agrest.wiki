@@ -4,6 +4,7 @@ Welcome to LinkRest, a flexible model-driven REST data services protocol and fra
 
 * [[About LinkRest]]
 * [[LinkRest Protocol]]
+   * [[LinkRest Protocol - Sencha Adapter Extensions]]
 * Developer HowTo's
    * [[HowTo Create LinkRest App]]
    * [[HowTo Write GET Resource]]
