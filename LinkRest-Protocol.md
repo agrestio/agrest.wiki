@@ -18,7 +18,8 @@ A response that contains no data, just a boolean status and a message. On succes
 
 ```json
 HTTP/1.1 200 OK
-    
+Content-Type: application/json
+
 {
    "success":true,
    "message":"all is good"
@@ -27,12 +28,15 @@ HTTP/1.1 200 OK
 
 On failure it might look like this:
 
-    HTTP/1.1 500 Server error
-    
-    {
-       "success":false,
-       "message":"Database connection failure"
-    }
+```json
+HTTP/1.1 500 Server error
+Content-Type: application/json    
+
+{
+   "success":false,
+   "message":"Database connection failure"
+}
+```
 
 ### Response: Collection Document
 Similar to simple response, except it adds "data" and "total" keys in the root object. And usually omits the message:
