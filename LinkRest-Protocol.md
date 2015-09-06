@@ -21,8 +21,8 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-   "success":true,
-   "message":"all is good"
+   "success" : true,
+   "message" : "all is good"
 }
 ```
 
@@ -33,8 +33,8 @@ HTTP/1.1 500 Server error
 Content-Type: application/json    
 
 {
-   "success":false,
-   "message":"Database connection failure"
+   "success" : false,
+   "message" : "Database connection failure"
 }
 ```
 
@@ -46,18 +46,18 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-   "success":true,
-   "data":[
+   "success" : true,
+   "data" : [
       { "id" : 5, "name": "A" },
       { "id" : 8, "name": "B" }
    ],
-   "total":2
+   "total" : 2
 }
 ```
 
-"data" array contains entity objects. A set of attribute and relationship properties of each object is defined by the entity structure, client request parameters, and user permissions. An object can contain related objects, those in turn can contain their related objects, with no limit on the number of levels of nesting. 
+```"data"``` array contains entity objects. A set of attribute and relationship properties of each object is defined by the entity structure, client request parameters, and user permissions. An object can contain related objects, those in turn can contain their related objects, with no limit on the number of levels of nesting. 
 
-"total" is a number of objects in collection, ignoring optional pagination. If pagination is in use ("start", "limit" parameters), the total may be greater than the number of objects in the "data" collection. Otherwise it is equal to the size of "data".
+```"total"``` is a number of objects in collection, ignoring optional pagination. If pagination is in use ("start", "limit" parameters), the total may be greater than the number of objects in the "data" collection. Otherwise it is equal to the size of "data".
 
 ### Request: Update Document
 
