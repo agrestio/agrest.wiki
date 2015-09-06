@@ -1,6 +1,4 @@
-LinkRest Protocol is what you must understand when writing a LinkRest client.
-
-LinkRest Protocol is a simple client-server communication protocol based on HTTP and JSON. Its goal is simplifying and unifying access to data via REST. Protocol operates on an object model implicitly shared between a client and a server. With the knowledge of the model, the client may request a certain entity in a certain way that best suites its UI needs. E.g. it may request a range of objects, sorted in a specific order, matching a criteria, with each object including a subset of attributes and related entities. This gives the client exactly what it needs, thus simplifying the code, minimizing the number of trips to the server, and optimizing the size of the response.
+LinkRest Protocol is a simple client-server protocol based on HTTP and JSON. Its goal is simplifying and unifying access to data via REST. Protocol operates on an object model implicitly shared between a client and a server. With the knowledge of the model, the client may request a certain entity in a certain way that best suites its UI needs. E.g. it may request a range of objects, sorted in a specific order, matching a criteria, with each object including a subset of attributes and related entities. This gives the client exactly what it needs, thus simplifying the code, minimizing the number of trips to the server, and optimizing the size of the response.
 
 ## Protocol Scope
 
@@ -97,7 +95,6 @@ LinkRest defines the following parameters that can be passed in the query string
 
 ### sort / dir
 
-### group / groupDir
 ### query
 ### include / exclude
 ### cayenneExp
@@ -114,10 +111,6 @@ Example:
             "d":"2014-04-19T11:08:53"
          }
     }
-
-### filter
-
-This is somewhat specific to ExtJS. A more general way of filtering is to use "cayenneExp" described above. 
 
 ## PUT Request
 
