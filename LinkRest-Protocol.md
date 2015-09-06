@@ -39,20 +39,25 @@ Content-Type: application/json
 ```
 
 ### Response: Collection Document
-Similar to simple response, except it adds "data" and "total" keys in the root object. And usually omits the message:
+A document that passes the data from the server to the client:
 
-    HTTP/1.1 200 OK
-    
-    {
-       "success":true,
-       "data":[
-            { ... some object ... },
-            { ... some object ... }
-        ]
-       "total":2
-    }
+```json
+HTTP/1.1 200 OK
+Content-Type: application/json
 
-Contents of each data object are defined by the request entity structure and request parameters. Note that "total" is not necessarily equals to the number of objects in the "data" array. Instead it is the number of objects that matched the request, ignoring "start" and "limit" parameters discussed in the next chapter. This is very useful for paginated requests.
+{
+   "success":true,
+   "data":[
+      { ... some object ... },
+      { ... some object ... }
+   ]
+   "total":2
+}
+```
+
+"data" array contains entity objects. Each object can contain related objects, with any number of levels of nesting. A set of attribute and relationship properties of each object is defined by the entity structure, client request parameters, and user permissions.
+
+"total" is a number of objects in collection, ignoring optional pagination. If pagination is in use ("start", "limit" parameters), the total may be greater than the number of objects in the "data" collection. Otherwise it is equal to the size of "data".
 
 ### Request: Update Document
 
