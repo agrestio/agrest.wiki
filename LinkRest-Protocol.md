@@ -1,4 +1,4 @@
-LinkRest Protocol is a simple HTTP/JSON-based message exchange protocol. It operates on an object model implicitly shared between a client and a server. It defines the format of JSON documents exchanged between client and server, and a set of control keys that let the client to control model representation returned from the server. E.g. the client may request a range of objects, sorted in a specific order, matching a criteria, with each object including a subset of attributes and related entities. This gives the client exactly what it needs, thus simplifying the code, minimizing the number of trips to the server, and optimizing the size of the response.
+LinkRest Protocol is a simple HTTP/JSON-based message exchange protocol. It operates on an object model implicitly shared between a client and a server. It defines the format of JSON documents exchanged between client and server, and a set of control keys that let the client to control representation of the model returned from the server. E.g. the client may request a range of objects, sorted in a specific order, matching a criteria, with each object including a subset of attributes and related entities. This gives the client exactly what it needs, thus simplifying the code, minimizing the number of trips to the server, and optimizing the size of the response.
 
 ## JSON Documents
 
@@ -61,24 +61,9 @@ Content-Type: application/json
 
 ### Request: Update Document
 
-## GET Request
+## Control Parameters
 
-GET requests select data. A sample GET to a LinkRest resource may look like this:
-
-    https://example.org/myservice/someentity?start=5&limit=2&include=id&cayenneExp=%7B%22exp%22%3A%22numeric%20%3D%2012345%22%7D
-    
-    HTTP/1.1 200 OK
-    
-    {
-       "success":true,
-       "data":[
-            { "id":11 },
-            { "id":234 }
-        ]
-       "total":200
-    }
-
-LinkRest defines the following parameters that can be passed in the query string during GET:
+Control parameters, usually passed as URL keys, let the server to provide a single endpoint per entity, and still allow the client to shape up the response Collection Document to its liking. These parameters are normally used with GET, however POST/PUT can also return a Collection Document, so many of the parameters are also applicable when modifying the data.
 
 ### start / limit
 
