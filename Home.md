@@ -1,4 +1,6 @@
-Welcome to LinkRest, a flexible model-driven REST data services protocol and framework. Follow one of the links below to learn more or try it out:
+Welcome to LinkRest, a flexible model-driven REST data services protocol and framework. This is an entry page to LinkRest documentation.
+
+## Documentation:
 
 * [[About LinkRest]]
 * [[LinkRest Protocol]]
@@ -6,3 +8,7 @@ Welcome to LinkRest, a flexible model-driven REST data services protocol and fra
    * [[HowTo Create LinkRest App]]
    * [[HowTo Write GET Resource]]
    * [[HowTo Limit What Client Can Request]]
+
+## Other Resources
+
+* [A working LinkRest demo project](https://github.com/andrus/link-rest-cms-demo)
