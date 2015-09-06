@@ -116,10 +116,12 @@ sort=[{"property":"name"}, "property":"vhost","direction":"DESC"}] 
 
 ### Pagination with ```start``` / ```limit```
 
-"start" is a number that defines an offset in the "data" list. All the objects below this offset are discarded from response. Default "start" is 0. 
+These two parameters are used together to request from the server a range of objects for a potentially huge collection. They allow to implement efficient data pagination on the client.
 
-"limit" is a number that defines the maximum number of total objects in the "data" list. Default is infinity (no limit). 
+```"start"``` is an offset within the "data" array. All the objects below this offset are discarded from the collection. Default "start" is 0. 
 
-"limit" is applied after "start". So for a list with a total of 10 objects, if start = 2 and limit = 5, the client will see objects in the range of indexes 2..6. These two parameters are used together to implement pagination on the client.
+```"limit"``` is a maximum number of objects in the collection "data". Default is infinity (no limit). 
+
+"limit" is applied after "start". So for a collection with a total of 10 objects, ```?start=2&limit=5``` would result in objects 2..6 returned from the server. Returned Collection "total" would still be 10.
 
 ### Shaping Collection Entities with ```include``` / ```exclude```
