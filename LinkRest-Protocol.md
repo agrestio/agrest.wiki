@@ -81,19 +81,22 @@ Control parameters, usually passed as URL keys, apply to the Collection Document
 
 ### Filtering Collection with ```cayenneExp```
 
-A conditional expression that is used to filter the response objects. Expression's "root" is usually the request entity (or it can be a target entity of an include, if the expression is scoped to that include). Parameter value is a JSON object with a required "exp" and an optional "param" keys. "exp" is in a [[format understood by Cayenne|http://cayenne.apache.org/docs/4.0/cayenne-guide/expressions.html]].
+A conditional expression that is used to filter the response objects. Expression String should follow the [[format understood by Cayenne|http://cayenne.apache.org/docs/4.0/cayenne-guide/expressions.html]] (hence the name - "cayenneExp"). The root for the property paths is the request entity (unless "cayenneExp" is used within a relationship "include", in which case the root is that related entity). 
 
-Example:
+Examples:
+```java
+// filtering on a single property
+cayenneExp=vhost='linkrest.org' 
 
-    {
-        "exp":"numeric = $n and string = $s and date > $d",
-        "params": {
-            "n":12345,
-            "s":"John Smith",
-            "d":"2014-04-19T11:08:53"
-         }
-    }
+// filtering using "outer join":
+cayenneExp=articles+ = null  
 
+// filtering with parameters - positional parameter bindings
+cayenneExp=["articles.body like $b","%LinkRest%"] 
+
+// filtering with parameters - named parameter bindings
+cayenneExp={ "exp" : "articles.body like $b", "params": {"b":"%LinkRest%"}}
+```
 ### Ordering Collection with ```sort``` / ```dir```
 
 ### Pagination with ```start``` / ```limit```
