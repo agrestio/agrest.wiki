@@ -48,18 +48,14 @@ Content-Type: application/json
 {
    "success":true,
    "data":[
-      { 
-         // ... some object ... 
-      },
-      {
-         // ... some object ... 
-      }
+      { "id" : 5, "name": "A" },
+      { "id" : 8, "name": "B" }
    ],
    "total":2
 }
 ```
 
-"data" array contains entity objects. Each object can contain related objects, with any number of levels of nesting. A set of attribute and relationship properties of each object is defined by the entity structure, client request parameters, and user permissions.
+"data" array contains entity objects. A set of attribute and relationship properties of each object is defined by the entity structure, client request parameters, and user permissions. An object can contain related objects, those in turn can contain their related objects, with no limit on the number of levels of nesting. 
 
 "total" is a number of objects in collection, ignoring optional pagination. If pagination is in use ("start", "limit" parameters), the total may be greater than the number of objects in the "data" collection. Otherwise it is equal to the size of "data".
 
