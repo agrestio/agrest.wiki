@@ -1,20 +1,4 @@
-LinkRest Protocol is a simple client-server protocol based on HTTP and JSON. Its goal is simplifying and unifying access to data via REST. Protocol operates on an object model implicitly shared between a client and a server. With the knowledge of the model, the client may request a certain entity in a certain way that best suites its UI needs. E.g. it may request a range of objects, sorted in a specific order, matching a criteria, with each object including a subset of attributes and related entities. This gives the client exactly what it needs, thus simplifying the code, minimizing the number of trips to the server, and optimizing the size of the response.
-
-## Protocol Scope
-
-LinkRest protocol specifies a default mapping of LinkRest concepts to the HTTP protocol:
-
-* Set of URL query parameters and format of these parameter values.
-* Format of the body of requests (POST/PUT).
-* Supported HTTP methods - GET/PUT/POST/DELETE and their meaning.
-* Response codes for successful and failed requests.
-* Format of the body of responses.
-
-The protocol is not strict and users may potentially redefine which HTTP attributes are used for which LinkRest functions. LinkRest Framework is flexible enough to be remapped to an alternative style.
-
-What is NOT specified in the protocol is a structure of the base resource URL. Such URL is something client and server need to agree upon between themselves. It can be anything a user wants it to be. E.g. in a URL like the one below LinkRest might only add its own query parameters after the question mark:
-
-    https://example.org/myservice/someentity/1234?p1=v1&p2=v2
+LinkRest Protocol is a simple HTTP/JSON-based message exchange protocol. It operates on an object model implicitly shared between a client and a server. It defines the format of JSON documents exchanged between client and server, and a set of control keys that let the client to control model representation returned from the server. E.g. the client may request a range of objects, sorted in a specific order, matching a criteria, with each object including a subset of attributes and related entities. This gives the client exactly what it needs, thus simplifying the code, minimizing the number of trips to the server, and optimizing the size of the response.
 
 ## JSON
 
