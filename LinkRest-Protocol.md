@@ -48,9 +48,13 @@ Content-Type: application/json
 {
    "success":true,
    "data":[
-      { ... some object ... },
-      { ... some object ... }
-   ]
+      { 
+         // ... some object ... 
+      },
+      {
+         // ... some object ... 
+      }
+   ],
    "total":2
 }
 ```
