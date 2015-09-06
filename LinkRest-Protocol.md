@@ -1,6 +1,6 @@
 LinkRest Protocol is a simple HTTP/JSON-based message exchange protocol. It operates on an object model implicitly shared between a client and a server. It defines the format of JSON documents exchanged between client and server, and a set of control keys that let the client to control model representation returned from the server. E.g. the client may request a range of objects, sorted in a specific order, matching a criteria, with each object including a subset of attributes and related entities. This gives the client exactly what it needs, thus simplifying the code, minimizing the number of trips to the server, and optimizing the size of the response.
 
-## JSON
+## JSON Documents
 
 ```application/json``` is used in both requests and responses where applicable. In requests it is used in the values of some query parameters. In responses it is used in bodies to represent data store data and the request status details.
 
@@ -13,9 +13,7 @@ JSON doesn't have a datatype for either date or time. Both are represented as st
 
 Developers should not assume that the server is in the same time zone as the browser. All timezone-aware expressions should contain time zone offset or "Z" suffix (for "Zulu" time).
 
-## Response Format
-
-### Simple Response
+### Response: Simple Document
 A response that contains no data, just a boolean status and a message. On success it might look like this:
 
     HTTP/1.1 200 OK
@@ -34,7 +32,7 @@ On failure it might look like this:
        "message":"Database connection failure"
     }
 
-### Data Response
+### Response: Collection Document
 Similar to simple response, except it adds "data" and "total" keys in the root object. And usually omits the message:
 
     HTTP/1.1 200 OK
@@ -49,6 +47,8 @@ Similar to simple response, except it adds "data" and "total" keys in the root o
     }
 
 Contents of each data object are defined by the request entity structure and request parameters. Note that "total" is not necessarily equals to the number of objects in the "data" array. Instead it is the number of objects that matched the request, ignoring "start" and "limit" parameters discussed in the next chapter. This is very useful for paginated requests.
+
+### Request: Update Document
 
 ## GET Request
 
