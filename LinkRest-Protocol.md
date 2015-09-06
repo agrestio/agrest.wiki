@@ -99,6 +99,21 @@ cayenneExp={ "exp" : "articles.body like $b", "params": {"b":"%LinkRest%"}}
 ```
 ### Ordering Collection with ```sort``` / ```dir```
 
+Examples:
+```java
+// sort on a property
+sort=vhost 
+
+// sort descending on a property
+sort=id&dir=DESC 
+
+// same, but sort is a JSON object
+sort={"property":"vhost","direction":"DESC"} 
+
+// multiple sortings using the same key
+sort=[{"property":"name"}, "property":"vhost","direction":"DESC"}] 
+```
+
 ### Pagination with ```start``` / ```limit```
 
 "start" is a number that defines an offset in the "data" list. All the objects below this offset are discarded from response. Default "start" is 0. 
