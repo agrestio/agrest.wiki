@@ -2,7 +2,7 @@
 
 LinkRest Protocol is a simple HTTP/JSON-based message exchange protocol. It operates on an object model implicitly shared between a client and a server. It defines the format of JSON documents exchanged between client and server, and a set of control keys that let the client to control representation of the model returned from the server. E.g. the client may request a range of objects, sorted in a specific order, matching a criteria, with each object including a subset of attributes and related entities. This gives the client exactly what it needs, thus simplifying the code, minimizing the number of trips to the server, and optimizing the size of the response.
 
-All examples below use a fake CMS data model presented [in the demo app](https://github.com/andrus/link-rest-cms-demo), that is made of 2 entities: Domain and Article, with a 1..N relationship between them.
+All examples below use an imaginary CMS data model presented that is made of 2 entities: Domain and Article, with a 1..N relationship between them. (Same model is also used [in the LinkRest demo app](https://github.com/andrus/link-rest-cms-demo)).
 
 ## JSON Documents
 
@@ -142,11 +142,10 @@ exclude=vhost
 
 Example 2: Exclude all properties, but "id":
 
-```json
-include=id
+```
 
-{"id":45}
- ```
+include=id
+{"id":45}```
 
 
 Example 3: Multiple includes, one of them points to attributes of related entity:
