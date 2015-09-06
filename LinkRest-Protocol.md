@@ -2,6 +2,8 @@
 
 LinkRest Protocol is a simple HTTP/JSON-based message exchange protocol. It operates on an object model implicitly shared between a client and a server. It defines the format of JSON documents exchanged between client and server, and a set of control keys that let the client to control representation of the model returned from the server. E.g. the client may request a range of objects, sorted in a specific order, matching a criteria, with each object including a subset of attributes and related entities. This gives the client exactly what it needs, thus simplifying the code, minimizing the number of trips to the server, and optimizing the size of the response.
 
+All examples below use a fake CMS data model presented [in the demo app](https://github.com/andrus/link-rest-cms-demo), that is made of 2 entities: Domain and Article, with a 1..N relationship between them.
+
 ## JSON Documents
 
 ```application/json``` is used in both requests and responses where applicable. In requests it is used in the values of some query parameters. In responses it is used in bodies to represent data store data and the request status details.
@@ -127,3 +129,37 @@ These two parameters are used together to request from the server a range of obj
 "limit" is applied after "start". So for a collection with a total of 10 objects, ```?start=2&limit=5``` would result in objects 2..6 returned from the server. Returned Collection "total" would still be 10.
 
 ### Shaping Collection Entities with ```include``` / ```exclude```
+
+Model entities may have "simple" properties (attributes) and properties that point to related entities (relationships). By default Collection Document contains entity representation that includes its "id", all of its attributes, and none of the relationships. "include" and "exclude" parameters allow the client to request a specific subset of entity properties, including related entities. Some examples are given below.
+
+Example 1: Include default properties (all entity attributes) minus "vhost" attribute:
+
+```json
+exclude=vhost
+
+{"id":45,"name":"LinkRest Site"}
+```
+
+Example 2: Exclude all properties, but "id":
+```json
+include=id
+
+{"id":45}
+ ```
+
+Example 3: Multiple includes, one of them points to attributes of related entity:
+```json
+include=id&include=articles.title 
+
+{"id":45,"articles:[{"title":"LinkRest Includes"}, {"title":"Other Tech News"},{"title":"Introducing LinkRest"}]}
+ ```
+
+Include specification can itself be a JSON object and contain "cayenneExp" and "sort" directive that allow to shape up a collection of related objects for each root object:
+
+Example 4: Advanced include:
+
+```json
+include={"path":"articles","cayenneExp":"title like '%LinkRest%'","sort":"title"} &include=articles.title 
+
+{"id":45,"articles:[{"title":"Introducing LinkRest"}, {"title":"LinkRest Includes"}]}
+ ```
