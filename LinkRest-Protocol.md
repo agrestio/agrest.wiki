@@ -77,23 +77,11 @@ Update Document is sent from the client to the server to modify an entity collec
 
 ## Control Parameters
 
-Control parameters, usually passed as URL keys, let the server to provide a single endpoint per entity, and still allow the client to shape up the response Collection Document to its liking. These parameters are normally used with GET, however POST/PUT can also return a Collection Document, so many of the parameters are also applicable when modifying the data.
+Control parameters, usually passed as URL keys, apply to the Collection Document and let the server to provide a single generic endpoint per entity, while still allowing the client to shape up the response Collection to its liking. These parameters are normally used with GET, however POST/PUT can also return a Collection Document, so many of the parameters are also applicable when modifying the data.
 
-### start / limit
+### Filtering Collection with ```cayenneExp```
 
-"start" is a number that defines an offset in the "data" list. All the objects below this offset are discarded from response. Default "start" is 0. 
-
-"limit" is a number that defines the maximum number of total objects in the "data" list. Default is infinity (no limit). 
-
-"limit" is applied after "start". So for a list with a total of 10 objects, if start = 2 and limit = 5, the client will see objects in the range of indexes 2..6. These two parameters are used together to implement pagination on the client.
-
-### sort / dir
-
-### query
-### include / exclude
-### cayenneExp
-
-A conditional expression that is used to filter the response objects. Expression's "root" is usually the request entity (or it can be a target entity of an include, if the expression is scoped to that include). Parameter value is a JSON object with a required "exp" and an optional "param" keys. "exp" is in a [[format understood by Cayenne|https://cayenne.apache.org/docs/3.1/cayenne-guide/expressions.html]].
+A conditional expression that is used to filter the response objects. Expression's "root" is usually the request entity (or it can be a target entity of an include, if the expression is scoped to that include). Parameter value is a JSON object with a required "exp" and an optional "param" keys. "exp" is in a [[format understood by Cayenne|http://cayenne.apache.org/docs/4.0/cayenne-guide/expressions.html]].
 
 Example:
 
@@ -106,10 +94,14 @@ Example:
          }
     }
 
-## PUT Request
+### Ordering Collection with ```sort``` / ```dir```
 
-## POST Request
+### Pagination with ```start``` / ```limit```
 
-## DELETE Request
+"start" is a number that defines an offset in the "data" list. All the objects below this offset are discarded from response. Default "start" is 0. 
 
-## Metadata Request
+"limit" is a number that defines the maximum number of total objects in the "data" list. Default is infinity (no limit). 
+
+"limit" is applied after "start". So for a list with a total of 10 objects, if start = 2 and limit = 5, the client will see objects in the range of indexes 2..6. These two parameters are used together to implement pagination on the client.
+
+### Shaping Collection Entities with ```include``` / ```exclude```
