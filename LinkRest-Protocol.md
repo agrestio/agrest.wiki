@@ -141,13 +141,16 @@ exclude=vhost
 ```
 
 Example 2: Exclude all properties, but "id":
+
 ```json
 include=id
 
 {"id":45}
  ```
 
+
 Example 3: Multiple includes, one of them points to attributes of related entity:
+
 ```json
 include=id&include=articles.title 
 
