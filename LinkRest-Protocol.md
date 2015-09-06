@@ -61,6 +61,28 @@ Content-Type: application/json
 
 ### Request: Update Document
 
+Update Document is sent from the client to the server to modify an entity collection. It is a Collection document stripped down to its "data" section. There are two flavors - a single object and an array of objects:
+
+```json
+{
+  "id" : 1,
+  "name" : "My Site about LinkRest",
+  "vhost" : "mysite1.example.org"
+}
+
+[
+  {
+    "id" : 1,
+    "name" : "My Site about LinkRest",
+    "vhost" : "mysite1.example.org"
+  },
+  {
+    "id" : 2,
+    "vhost" : "mysite2.example.org"
+  }
+]
+```
+
 ## Control Parameters
 
 Control parameters, usually passed as URL keys, let the server to provide a single endpoint per entity, and still allow the client to shape up the response Collection Document to its liking. These parameters are normally used with GET, however POST/PUT can also return a Collection Document, so many of the parameters are also applicable when modifying the data.
