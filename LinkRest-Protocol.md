@@ -16,12 +16,14 @@ Developers should not assume that the server is in the same time zone as the bro
 ### Response: Simple Document
 A response that contains no data, just a boolean status and a message. On success it might look like this:
 
-    HTTP/1.1 200 OK
+```json
+HTTP/1.1 200 OK
     
-    {
-       "success":true,
-       "message":"all is good"
-    }
+{
+   "success":true,
+   "message":"all is good"
+}
+```
 
 On failure it might look like this:
 
