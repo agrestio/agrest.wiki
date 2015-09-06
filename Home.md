@@ -1,15 +1,7 @@
-Welcome to LinkRest, a flexible model-driven REST data services protocol and framework. This is an entry page to LinkRest documentation.
+This is LinkRest Wiki. Quick links:
 
-## Documentation:
-
-* [[About LinkRest]]
-* [[LinkRest Protocol]]
-   * [[LinkRest Protocol Sencha Adapter Extensions]]
-* Developer HowTo's
-   * [[HowTo Create LinkRest App]]
-   * [[HowTo Write GET Resource]]
-   * [[HowTo Limit What Client Can Request]]
-
-## Other Resources
-
+* [Web Site](http://nhl.github.io/link-rest/)
+* [Documentation](http://nhl.github.io/link-rest/docs/index.html)
 * [A working LinkRest demo project](https://github.com/andrus/link-rest-cms-demo)
+
+
