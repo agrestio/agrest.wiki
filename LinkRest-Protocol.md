@@ -64,22 +64,14 @@ Content-Type: application/json
 Update Document is sent from the client to the server to modify an entity collection. It is a Collection document stripped down to its "data" section. There are two flavors - a single object and an array of objects:
 
 ```json
-{
-  "id" : 1,
-  "name" : "My Site about LinkRest",
-  "vhost" : "mysite1.example.org"
-}
+{ "id" : 5, "name": "X" }
+```
+
+```json
 
 [
-  {
-    "id" : 1,
-    "name" : "My Site about LinkRest",
-    "vhost" : "mysite1.example.org"
-  },
-  {
-    "id" : 2,
-    "vhost" : "mysite2.example.org"
-  }
+   { "id" : 5, "name": "X" },
+   { "id" : 8, "name": "Y" }
 ]
 ```
 
