@@ -2,7 +2,7 @@ LinkRest Protocol is a simple HTTP/JSON-based message exchange protocol. It oper
 
 ## JSON
 
-JSON is present in both requests and responses. In requests it is used in the values of some query parameters. In responses it is used in bodies to represent backend data and the request status details. In theory JSON representation is interchangeable with XML, at least for the responses. Though current implementation of LinkRest framework is fully based on JSON.
+```application/json``` is used in both requests and responses where applicable. In requests it is used in the values of some query parameters. In responses it is used in bodies to represent data store data and the request status details.
 
 ### Dates and times in JSON
 JSON doesn't have a datatype for either date or time. Both are represented as strings. Both server and client must ensure that date/time strings are in [[ISO 8601 format|http://en.wikipedia.org/wiki/ISO_8601]]. E.g.:
