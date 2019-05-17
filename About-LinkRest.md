@@ -1,1 +1,0 @@
-This page has moved to the main docs at [http://nhl.github.io/link-rest/docs/overview.html](http://nhl.github.io/link-rest/docs/overview.html).
